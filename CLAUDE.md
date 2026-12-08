@@ -8,6 +8,12 @@ This repository **is** the Colllab website, live at **https://colllab-my.github.
 - Moved here from a Claude artifact on 8 Dec 2026 (https://claude.ai/artifact/EzyifCfro9yf481qgAPKGa, last version 1796721611-a156). **That artifact is now a frozen backup — do not edit it.** This repository is the only working copy.
 - Keep replies short and visual; Doris is an architect, not a developer.
 
+## Start, check, publish
+Three project skills in `.claude/skills/` (Doris can just say the words):
+- **colllab-start** — "start the site": pull the latest, check the SSD and Drop here, run the site at http://localhost:8765 (`python3 -m http.server 8765` from Bash in the background), brief Doris.
+- **colllab-check** — "check the site": a fresh reviewer agent tests every page, photo, film and the phone layout; report to `00 Master/_Reports/`. Its `page-check.js` and `media-check.py` also do the quick check after small changes.
+- **colllab-publish** — after each change, or "publish": review, commit, push to `main`, confirm it's live.
+
 ## Files
 - `index.html` — the whole site: one page, one `<style>` block in `<head>`, scripts at the end. Pages by hash: home, `#about`, `#timeline`, one per project id (`#keramat`, `#playscape`, `#duologue`, `#paws-eden`, `#star-of-the-sea`, `#unreel`, `#gap-space`, `#charcoal`, `#creative-archival`, `#shoka`).
 - `img/` — every photo and film the site shows, nothing else. Keep it that way (GitHub Pages limit ~1 GB; repo now ~104 MB).
