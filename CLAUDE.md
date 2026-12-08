@@ -1,0 +1,45 @@
+# Colllab 社计手 website — guide for Claude Code
+
+This repository **is** the Colllab website, live at **https://colllab-my.github.io/** (GitHub Pages, built from `main`, root folder, about 40 s after each push). Owner: Doris Quek (GitHub `DorisQuek`), founder of Colllab, a collective for participatory architecture in Malaysia (registered as Persatuan Penyelidikan Seni Bina Kolaborasi, PPM-003-14-03102022).
+
+## How Doris works with it
+- She asks for changes in plain words, often with screenshots. Make the change, check it, then **commit and push to `main`** — pushing is publishing. If a change is large or uncertain, show it first (screenshot of a local run) and push when she says so.
+- After pushing, open https://colllab-my.github.io/ to confirm it went live (refresh may be needed for a minute or two).
+- Moved here from a Claude artifact on 8 Dec 2026 (https://claude.ai/artifact/EzyifCfro9yf481qgAPKGa, last version 1796721611-a156). **That artifact is now a frozen backup — do not edit it.** This repository is the only working copy.
+- Keep replies short and visual; Doris is an architect, not a developer.
+
+## Files
+- `index.html` — the whole site: one page, one `<style>` block in `<head>`, scripts at the end. Pages by hash: home, `#about`, `#timeline`, one per project id (`#keramat`, `#playscape`, `#duologue`, `#paws-eden`, `#star-of-the-sea`, `#unreel`, `#gap-space`, `#charcoal`, `#creative-archival`, `#shoka`).
+- `img/` — every photo and film the site shows, nothing else. Keep it that way (GitHub Pages limit ~1 GB; repo now ~104 MB).
+  - `o-<id>.jpg` homepage card = final outcome photo (2400 px); `img/m/<name>.jpg` 1200 px phone copies used through `srcset` (list `SM`).
+  - `c-<id>.jpg` project hero photo; `pv-<id>.mp4/.jpg` and `film-unreel.mp4/.jpg` project films + posters (1280 px, no sound, H.264 crf 23).
+  - `s-<id>-<ect|ate|ive><n>.jpg` chapter photos for Collect / Collate / Collective (n=0 is the large one, 2000 px; others 1300 px).
+  - `b-*`, plain `<id>.jpg`, `x-*` older gallery photos (only Duologue still shows a gallery).
+  - `mk-keramat-film.*`, `mk-keramat-assembly.*` = SSD `00 Master/03 Media/keramat/v00.*` and `wooden-joinery/v00.*`.
+- `.nojekyll` keeps GitHub from processing the files.
+
+## Data inside index.html
+- `P` — the projects: `id, cat, n` (name), `y` (years), `place, fmt, with, img` (card), `hero, gal, fit, t` (lede text), `q`.
+- `SEC[id]` — the three chapter texts `[heading, 中文, text]`. `SP[id] = {ect, ate, ive}` — chapter photos `[file, caption]`. Drawn by `chapters(p)`; projects without `SP` show text + `gal`.
+- `PPL[id]` — people involved. `FILMS` — project films (`src, poster, a, b` in/out seconds, `id, cap`). `TL={2026:[…]}` — timeline entries, drawn by `drawTL(y)`.
+- Opening film: `STAGE.play(done)`; `#what` moved into `#top` with class `wst`; plays once and stays on its last scene (class `fin`); a refresh always starts at the top (`scrollRestoration='manual'`, homepage hashes dropped on load).
+
+## Design rules (agreed with Doris)
+- Black ground `--bg:#0b0b0b` everywhere (no pure #000 sections — it shows a seam), white ink `--ink:#f5f5f2`, muted `--mute:#a3a39c`.
+- Type: titles **Archivo** font-stretch 62%, weight 800; text **Atkinson Hyperlegible Next**; Chinese **Noto Sans SC** (Google Fonts). Project reading text 14 px / 1.65 (Doris's own site is ~13.7 px). Nothing below 14 px on phones in scenes.
+- **The L cut:** the third L of the wordmark ends in a 45° cut at its bottom-right foot. Every cut corner on the site is that same corner — bottom-right, 45°, `--k: clamp(28px,3.2vw,48px)`.
+- Wordmark paths `#wm` match the official logo exactly (logo PDF: `03 Colllab/Past/2020 Keramat Garden Library/05 Text/01_About Us/02_Graphic Representation [Branding]/Logos/colllab logo/colllab_logo.pdf`). The "co" opening animation is drawn from the logo's own c/ɔ letters — never replace with a font.
+- Homepage: opening film → "Scroll down for our selected projects" (lands on the project strip, full screen) → project strip (hover/tap opens a project; outcome photo or film) → "Know more about us" band → "Interested in collaborating?" + footer. 20 : 80 and 50 : 50 live on About (`#how-we`, `#how-80`, `#how-5050`).
+- Project page: full-screen hero (film where there is one) → facts → people → lede → three chapters (Collect 收集 / Collate 整合 / Collective 凝聚, or the project's own phase names), each text beside one large 3:2 photo plus a row of 2–3 smaller 4:3 photos with "what, when" captions; chapters alternate sides → outcome photo full-bleed → Next project.
+- Timeline: quiet, like an archive register; one line per entry, type filter.
+- The Colllab site must look different from Doris's own portfolio site (dorisquek.github.io).
+
+## Where the material is
+Doris's SSD "DQ Archive" (on her Mac at `/Volumes/DQ Archive`): project folders `03 Colllab/Past/<year> <project>/01 Photos|03 Video|05 Text`, current work `03 Colllab/CL 25xx …`, shared media `00 Master/03 Media/`, working files `00 Master/06 Working Files/` (e.g. "261208 Colllab project page curation" — contact sheets, chosen photos and captions JSON; "261208 Colllab film cut picker/cuts" — the film cuts). Prepare photos at 2000/1300 px with light auto-levels; films 1280 px, no sound.
+
+## Still open (ask Doris before guessing)
+- Check the project texts (written by Claude from her documents), esp. Star of the Sea, Gap_Space, Creative Archival; Keramat on-site days (photo folders say 7–19 Dec 2020, a write-up says 6 days).
+- Star of the Sea has no finished-outcome photo yet; Duologue has no photos of its own (only the speaker illustrations).
+- Contact email for the site; 社计手 and "Duologue" spelling to confirm; categories per project.
+- Timeline: Flowscape description, Rezeki dates, Renrenji details.
+- Later: point the domain **colllab.my** at this site (Settings → Pages → Custom domain + DNS at the registrar).
