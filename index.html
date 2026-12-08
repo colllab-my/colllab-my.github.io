@@ -239,17 +239,17 @@ h1 .sub,.post .d b .sub{display:block;font-family:var(--f);font-stretch:100%;fon
 .next{margin-top:clamp(64px,9vw,128px);display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--ink);color:var(--bg);text-decoration:none;padding:28px max(5vw,16px)}
 .next b{font-size:clamp(30px,4.4vw,56px)}
 @media (max-width:760px){.hero{grid-template-columns:1fr}.hero .im{min-height:300px}.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(odd){border-left:0}.story{grid-template-columns:1fr;gap:12px}}
-.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.ab>div{padding:clamp(32px,5vw,80px) max(5vw,16px)}
-.ab>div+div{background:var(--ink);color:var(--bg)}
-.ab h2{font-size:clamp(42px,5.6vw,72px);margin:0 0 20px}
+/* Who we are | 20 : 80 — one dark band read left to right: labels, headings and first paragraphs line up across */
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;column-gap:clamp(32px,6vw,96px);padding:clamp(32px,5vw,80px) max(5vw,16px);max-width:1400px;margin:0 auto;box-sizing:border-box}
+.ab h2{font-size:clamp(42px,5.6vw,72px);margin:0 0 20px;min-height:1.8em;display:flex;align-items:flex-end}
+.ab h2.r28{min-height:calc(clamp(42px,5.6vw,72px)*1.8);gap:.18em}
 .ab p{margin:0 0 14px;max-width:34em}
-.ab .lab{color:inherit;opacity:.7}
+.ab .lab{color:var(--mute)}
 .r28{font-size:clamp(64px,9vw,128px)!important;line-height:.9;margin:6px 0 18px}
-.r28 .f20{opacity:.25}
-.pt{display:flex;flex-wrap:wrap;gap:5px;margin-top:18px;padding:0;list-style:none}
-.pt li{border:1px solid currentColor;padding:3px 8px;font-size:12px;line-height:1.4}
-@media (max-width:760px){.ab{grid-template-columns:1fr}}
+.r28 .f20{color:var(--mute);opacity:.6}
+.pt{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 0;padding:0;list-style:none;align-self:start}
+.pt li{border:1px solid #55554f;color:#cfcfc9;padding:3px 8px;font-size:13px;line-height:1.4}
+@media (max-width:760px){.ab{grid-template-columns:1fr}.ab h2,.ab h2.r28{min-height:0}.ab>div+div{margin-top:28px}.pt li{font-size:14px}}
 /* TIMELINE · one year at a time, months down the left in the squeezed title face, entries on the right */
 .tlh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding-bottom:18px;margin-bottom:8px}
 .tlh h1{font-size:clamp(64px,12vw,168px);margin:0}
@@ -506,8 +506,10 @@ footer{border-top:1px solid var(--line)}
 /* 50 : 50 IN DETAIL · one screen: the circle (community | Colllab) above the bar (Keramat | Colllab), split by one middle line.
    Scrolling steps through people · skills, funding, sponsors; each step lights its part in both diagrams and draws the two sides closer;
    the last step: the Keramat Garden Library, achieved */
-.ff{position:relative;height:460vh}
-.ffs{position:sticky;top:72px;height:calc(100svh - 72px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:14px max(5vw,16px) 18px;box-sizing:border-box;overflow:hidden}
+.ff{position:relative}
+.ffhw{padding:clamp(48px,7vw,96px) max(5vw,16px) 8px}
+.ffr{position:relative;height:640vh}
+.ffs{position:sticky;top:72px;height:calc(100svh - 72px);display:flex;flex-direction:column;padding:8px 0 16px;box-sizing:border-box;overflow:hidden}
 .ffh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:6px 32px;align-items:end;max-width:1240px;width:100%;margin:0 auto}
 .ffh>a{grid-column:2;justify-self:start}
 @media (max-width:760px){.ffh{grid-template-columns:1fr}.ffh>a{grid-column:1}}
@@ -515,15 +517,11 @@ footer{border-top:1px solid var(--line)}
 .ffh .lab{margin:0 0 4px}
 .ffh .ffp{margin:0 0 6px;max-width:62ch;color:#cfcfc9;font-size:14px;line-height:1.55}
 .ffh a{color:var(--mute);font-size:14px;text-underline-offset:5px}.ffh a:hover{color:var(--ink)}
-.ffst{display:flex;gap:6px;flex-wrap:wrap;width:100%;max-width:1240px;margin:8px auto 0}
-.ffst button{background:none;border:1px solid #3a3a37;color:var(--mute);font-size:13px;padding:6px 12px;min-height:36px;cursor:pointer;transition:all .3s}
-.ffst button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.ffm{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;max-width:1240px;width:100%;margin:0 auto;min-height:0}
-.ffc{width:100%;height:100%;min-height:0;font-family:var(--f)}
-/* the middle line: 50 | 50 */
-.ffl{position:absolute;left:50%;top:6%;bottom:0;width:0;border-left:1.5px dashed var(--ink);z-index:4;pointer-events:none}
-.ffl b{position:absolute;top:-4px;font-family:var(--fd);font-stretch:62%;font-weight:800;font-size:clamp(22px,2.4vw,32px);line-height:1}
-.ffl b:first-child{right:10px}.ffl b+b{left:10px}
+/* the diagram takes the whole screen; the one bar row sits underneath */
+.ffm{position:relative;flex:1;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:clamp(8px,2vh,20px);width:100%;min-height:0}
+.ffd{position:relative;min-height:0;overflow:hidden}.ffd .ffc{position:absolute;inset:0;width:100%!important;height:100%!important;margin:0!important}
+.ffc.pt{display:none}
+@media (max-width:760px),(max-aspect-ratio:1/1){.ffc.ls{display:none}.ffc.pt{display:block}.ffdsc{margin-bottom:6px}}
 .ffc text{fill:var(--ink);font-size:14px}
 .ffc .sp line{stroke:#55554f;stroke-width:1.5;stroke-dasharray:3 5}.ffc .sp circle{fill:var(--ink)}
 .ffc .rg{fill:none;stroke:#8d8d88;stroke-width:1.5;stroke-dasharray:6 8}
@@ -532,70 +530,100 @@ footer{border-top:1px solid var(--line)}
 .ffc .cn{fill:var(--bg)!important;font-family:var(--fd);font-stretch:118%;font-weight:800;font-size:26px;text-anchor:middle}
 .ffc .mt ellipse{fill:rgba(245,245,242,.05);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 8;transition:fill .6s}
 .ffc .mt text{text-anchor:middle;font-weight:700;font-size:16px;transition:opacity .5s}
-.ffc .m3,.ffc .m4{opacity:0}.ffc .m3{font-size:13.5px!important}.ffc .m4{font-weight:400!important;font-size:13px!important}
+.ffc .m3,.ffc .m4{opacity:0}.ffc .m2,.ffc .m4{font-weight:400!important;font-size:13.5px!important}
 .ffc .sd{transition:transform 1s cubic-bezier(.45,0,.2,1)}
 .ffc .sp{transition:opacity .5s}
-/* the bar */
-.ffbw{overflow-x:auto;overflow-y:hidden}
-.ffb{position:relative;height:340px;min-width:860px;zoom:var(--z,1)}
-.ffb .tr{position:absolute;left:0;right:0;border-radius:23px;overflow:hidden}
-.ffb .tr.up{top:40px;height:40px;background:#1b1b1a}.ffb .tr.mn{top:190px;height:46px;border:1.5px dashed #8d8d88;box-sizing:border-box}
-.ffb .hf{position:absolute;top:0;bottom:0;width:50%}.ffb .hf.k{left:0;background:#3a3a37}.ffb .hf.c{right:0;background:#55554f}
-.ffb .fl{position:absolute;top:0;bottom:0;width:0;transition:width 1s cubic-bezier(.45,0,.2,1)}.ffb .fl.k{left:0;background:#3a3a37}.ffb .fl.c{right:0;background:#6b6b66}
-.ffb .pl{position:absolute;border-radius:23px;display:grid;place-items:center;font-weight:700;font-size:14px;text-align:center;z-index:2;line-height:1.1;padding:0 8px;box-sizing:border-box}
-.ffb .pl.k{background:#8d8d88;color:var(--bg)}.ffb .pl.c{background:var(--ink);color:var(--bg)}.ffb .pl.s{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.ffb .pl.dot{padding:0}
-.ffb .pl.lib{background:var(--ink);color:var(--bg);font-size:16px;box-shadow:0 0 0 6px rgba(245,245,242,.15)}
-.ffb .cp{position:absolute;margin:0;font-size:13px;line-height:1.3;font-style:italic;color:#cfcfc9;text-align:center;z-index:2}
-.ffb .bd{position:absolute;z-index:1;background:rgba(245,245,242,.1)}
-.ffb .s1,.ffb .s2,.ffb .s3,.ffb .s4{transition:opacity .5s ease}
-/* stages: what is not yet reached is hidden; what was reached earlier stays, dimmed; the current step is bright */
-.ff[data-s="0"] :is(.ffb .s1,.ffb .s2,.ffb .s3,.ffb .s4),.ff[data-s="1"] :is(.ffb .s2,.ffb .s3,.ffb .s4),.ff[data-s="2"] :is(.ffb .s3,.ffb .s4),.ff[data-s="3"] .ffb .s4{opacity:0}
-.ff[data-s="2"] .ffb .s1,.ff[data-s="3"] :is(.ffb .s1,.ffb .s2){opacity:.3}
-.ff[data-s="2"] .ffb .fl,.ff[data-s="3"] .ffb .fl,.ff[data-s="4"] .ffb .fl{width:30%}
-.ff:not([data-s="4"]) .ffc .sp:not(.cur){opacity:.22}
-.ff[data-s="1"] .ffc .sp.s1,.ff[data-s="2"] .ffc .sp.s2,.ff[data-s="3"] .ffc .sp.s3{opacity:1}
-.ff[data-s="0"] .ffc .sd.L{transform:translateX(-120px)}.ff[data-s="0"] .ffc .sd.R{transform:translateX(120px)}
-.ff[data-s="1"] .ffc .sd.L{transform:translateX(-80px)}.ff[data-s="1"] .ffc .sd.R{transform:translateX(80px)}
-.ff[data-s="2"] .ffc .sd.L{transform:translateX(-45px)}.ff[data-s="2"] .ffc .sd.R{transform:translateX(45px)}
-.ff[data-s="3"] .ffc .sd.L{transform:translateX(-15px)}.ff[data-s="3"] .ffc .sd.R{transform:translateX(15px)}
-.ff[data-s="4"] .ffc .mt ellipse{fill:var(--ink)}.ff[data-s="4"] .ffc :is(.m1,.m2){opacity:0}.ff[data-s="4"] .ffc :is(.m3,.m4){opacity:1;fill:var(--bg)}
-@media (max-width:760px){.ffc text{font-size:20px}.ffl b{font-size:20px}}
-@media (prefers-reduced-motion:reduce){.ffc .sd,.ffb .fl{transition:none}}
+/* the bar converges: Keramat | Manpower · Skills · Funding · Sponsors → the project ← Sponsors · Funding · Skills · Manpower | Colllab.
+   Each step lights one pair, from the two ends towards the middle; earlier pairs stay (grey), later ones wait (faint dashes) */
+.ffbw{width:100%;max-width:calc(1240px + 10vw);margin:0 auto;padding:0 max(5vw,16px);box-sizing:border-box}
+.ff55{margin:0 0 6px;text-align:center;font-family:var(--fd);font-stretch:62%;font-weight:800;font-size:clamp(28px,3vw,44px);line-height:1}
+.ffdsc{margin:0 auto 12px;max-width:60ch;min-height:3.2em;text-align:center;transition:opacity .4s}
+.ffdsc b{display:block;font-family:var(--fd);font-stretch:62%;font-weight:800;font-size:clamp(20px,1.8vw,26px);line-height:1.1;margin-bottom:4px}
+.ffdsc span{display:block;font-size:14px;line-height:1.5;color:#cfcfc9}
+.ffdsc.out{opacity:0}
+.ffrow{position:relative;display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr)) minmax(0,2fr) repeat(4,minmax(0,1fr)) auto;align-items:end;gap:6px}
+.ffrow::before{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;border:1.5px dashed #8d8d88;border-radius:23px;box-sizing:border-box}
+.ffrow>.end{position:relative;height:46px;display:grid;place-items:center;padding:0 18px;border-radius:23px;font-weight:700;font-size:14px}
+.ffrow>.end.k{background:#8d8d88;color:var(--bg)}.ffrow>.end.c{background:var(--ink);color:var(--bg)}
+.bs{position:relative;display:grid;grid-template-rows:auto 46px;gap:4px;min-width:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:center;cursor:pointer}
+.bs small{display:flex;align-items:flex-end;justify-content:center;min-height:2.6em;font-size:13px;line-height:1.25;color:var(--mute);opacity:.35;transition:opacity .5s,color .5s}
+.bs b{display:grid;place-items:center;height:36px;margin:5px 0;padding:0 6px;border-radius:18px;border:1px dashed #55554f;color:#6b6b66;font-size:14px;font-weight:700;line-height:1.1;transition:all .5s}
+.bs:hover b{border-color:var(--ink);color:var(--ink)}
+.bs.done small{opacity:.8}.bs.done b{border-style:solid;border-color:#3a3a37;background:#3a3a37;color:var(--ink)}
+.bs.cur small{opacity:1;color:var(--ink)}.bs.cur b{border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
+.bs.mid b{font-size:15px}.bs.mid.cur b{box-shadow:0 0 0 6px rgba(245,245,242,.15)}
+/* phone: only Keramat, the step now lit, and Colllab */
+@media (max-width:760px),(max-aspect-ratio:1/1){
+ .ffrow{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto}
+ .ffrow>.end{padding:0 12px}
+ .bs:not(.cur){display:none}
+ .ff:not([data-s="1"]):not([data-s="2"]) .ffrow{grid-template-columns:auto 1fr auto}
+ .bs small{font-size:14px;min-height:3.8em}
+}
+/* step 0: two sides apart, no project yet. Each step lights its spokes (earlier ones stay, dimmer) and draws the sides closer;
+   step 1 brings the project circle; step 5 fills it: achieved */
+.ffc .sp{opacity:.15}.ffc .sp.done{opacity:.5}.ffc .sp.cur,.ff[data-s="7"] .ffc .sp{opacity:1}
+.ffc .mt{opacity:0;transform:scale(.55);transform-box:fill-box;transform-origin:center;transition:opacity .7s,transform 1s cubic-bezier(.45,0,.2,1)}
+.ff:not([data-s="0"]) .ffc .mt{opacity:1;transform:none}
+.ff[data-s="0"] .ffc .sd.L{transform:translateX(-30px)}.ff[data-s="0"] .ffc .sd.R{transform:translateX(30px)}
+.ff[data-s="1"] .ffc .sd.L{transform:translateX(-24px)}.ff[data-s="1"] .ffc .sd.R{transform:translateX(24px)}
+.ff[data-s="2"] .ffc .sd.L{transform:translateX(-18px)}.ff[data-s="2"] .ffc .sd.R{transform:translateX(18px)}
+.ff[data-s="3"] .ffc .sd.L{transform:translateX(-13px)}.ff[data-s="3"] .ffc .sd.R{transform:translateX(13px)}
+.ff[data-s="4"] .ffc .sd.L{transform:translateX(-9px)}.ff[data-s="4"] .ffc .sd.R{transform:translateX(9px)}
+.ff[data-s="5"] .ffc .sd.L{transform:translateX(-5px)}.ff[data-s="5"] .ffc .sd.R{transform:translateX(5px)}
+.ff[data-s="6"] .ffc .sd.L{transform:translateX(-2px)}.ff[data-s="6"] .ffc .sd.R{transform:translateX(2px)}
+.ff[data-s="7"] .ffc .mt ellipse{fill:var(--ink)}.ff[data-s="7"] .ffc :is(.m1,.m2){opacity:0}.ff[data-s="7"] .ffc :is(.m3,.m4){opacity:1;fill:var(--bg)}
+/* the upright (phone) diagram: Keramat above, the project in the middle, Colllab below */
+.ffc.pt text{font-size:19px}.ffc.pt .cs{font-size:19px}.ffc.pt .cs.sm{font-size:14px}.ffc.pt .cn{font-size:22px}
+.ffc.pt .mt text{font-size:18px}.ffc.pt .m3{font-size:18px!important}.ffc.pt .m4{font-size:15px!important}.ffc.pt .m2{font-weight:400;font-size:15px!important}
+.ffc.pt .hl{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 8}.ffc.pt .h5{font-family:var(--fd);font-stretch:62%;font-weight:800;font-size:26px}
+.ff[data-s="0"] .ffc.pt .sd.L{transform:translateY(-24px)}.ff[data-s="0"] .ffc.pt .sd.R{transform:translateY(24px)}
+.ff[data-s="1"] .ffc.pt .sd.L{transform:translateY(-19px)}.ff[data-s="1"] .ffc.pt .sd.R{transform:translateY(19px)}
+.ff[data-s="2"] .ffc.pt .sd.L{transform:translateY(-14px)}.ff[data-s="2"] .ffc.pt .sd.R{transform:translateY(14px)}
+.ff[data-s="3"] .ffc.pt .sd.L{transform:translateY(-10px)}.ff[data-s="3"] .ffc.pt .sd.R{transform:translateY(10px)}
+.ff[data-s="4"] .ffc.pt .sd.L{transform:translateY(-7px)}.ff[data-s="4"] .ffc.pt .sd.R{transform:translateY(7px)}
+.ff[data-s="5"] .ffc.pt .sd.L{transform:translateY(-4px)}.ff[data-s="5"] .ffc.pt .sd.R{transform:translateY(4px)}
+.ff[data-s="6"] .ffc.pt .sd.L{transform:translateY(-1px)}.ff[data-s="6"] .ffc.pt .sd.R{transform:translateY(1px)}
+@media (prefers-reduced-motion:reduce){.ffc .sd,.ffc .mt,.bs b,.bs small{transition:none}}
 </style>
 <section class="ff" id="how-5050-detail" data-s="0" aria-label="50 : 50 in detail">
-  <div class="ffs">
-    <div><div class="ffh"><div><p class="lab">50 : 50 in detail · at Keramat</p><h3>We match our resources with the community’s</h3></div><div><p class="ffp">Collaboration and participation in equal share, a strategic partnership: we put in our time, resources and hands; the community puts in theirs. Residents, owners and craftspeople decide with us, build with us and keep what is built.</p></div><a href="#keramat">Assemble to Assembly · Keramat Garden Library →</a></div>
-      <div class="ffst" role="group" aria-label="Steps"><button type="button" data-s="1">People · skills</button><button type="button" data-s="2">Funding</button><button type="button" data-s="3">Sponsors</button><button type="button" data-s="4">Achieved</button></div></div>
+  <div class="ffhw"><div class="ffh"><div><p class="lab">50 : 50 in detail · at Keramat</p><h3>We match our resources with the community’s</h3></div><div><p class="ffp">Collaboration and participation in equal share, a strategic partnership: we put in our time, resources and hands; the community puts in theirs. Residents, owners and craftspeople decide with us, build with us and keep what is built.</p></div><a href="#keramat">Assemble to Assembly · Keramat Garden Library →</a></div></div>
+  <div class="ffr"><div class="ffs">
     <div class="ffm">
-      <svg class="ffc" viewBox="70 22 860 362" preserveAspectRatio="xMidYMid meet" role="img" aria-label="50 : 50. The community brings local trades and skills, cultural exchange, fundraising, space and site, and manpower. Colllab brings funding and grants, architectural knowledge, industrial sponsors, makelab and researchers, and manpower. Where they meet is the live build: at Keramat, the Keramat Garden Library.">
- <g class="sd L"><g class="sp s1"><line x1="309" y1="144" x2="279" y2="59"/><circle cx="279" cy="59" r="4"/><text x="275" y="40" text-anchor="end">Local trades · skills</text></g><g class="sp s1"><line x1="278" y1="170" x2="200" y2="125"/><circle cx="200" cy="125" r="4"/><text x="190" y="125" text-anchor="end">Cultural exchange</text></g><g class="sp s2"><line x1="270" y1="200" x2="180" y2="200"/><circle cx="180" cy="200" r="4"/><text x="168" y="206" text-anchor="end">Fundraising</text></g><g class="sp s3"><line x1="278" y1="230" x2="200" y2="275"/><circle cx="200" cy="275" r="4"/><text x="190" y="287" text-anchor="end">Space · site</text></g><g class="sp s1"><line x1="309" y1="256" x2="279" y2="341"/><circle cx="279" cy="341" r="4"/><text x="275" y="372" text-anchor="end">Manpower</text></g><circle class="rg" cx="330" cy="200" r="125"/><circle class="co k" cx="330" cy="200" r="58"/><text class="cs" x="330" y="194">Keramat</text><text class="cs sm" x="330" y="214">community</text></g>
- <g class="sd R"><g class="sp s2"><line x1="691" y1="144" x2="721" y2="59"/><circle cx="721" cy="59" r="4"/><text x="725" y="40" text-anchor="start">Funding · grant</text></g><g class="sp s1"><line x1="722" y1="170" x2="800" y2="125"/><circle cx="800" cy="125" r="4"/><text x="810" y="125" text-anchor="start">Architectural knowledge</text></g><g class="sp s3"><line x1="730" y1="200" x2="820" y2="200"/><circle cx="820" cy="200" r="4"/><text x="832" y="206" text-anchor="start">Industrial sponsor</text></g><g class="sp s1"><line x1="722" y1="230" x2="800" y2="275"/><circle cx="800" cy="275" r="4"/><text x="810" y="287" text-anchor="start">Makelab · researchers</text></g><g class="sp s1"><line x1="691" y1="256" x2="721" y2="341"/><circle cx="721" cy="341" r="4"/><text x="725" y="372" text-anchor="start">Manpower</text></g><circle class="rg" cx="670" cy="200" r="125"/><circle class="co c" cx="670" cy="200" r="58"/><text class="cn" x="670" y="209">colllab</text></g>
- <g class="mt"><ellipse cx="500" cy="200" rx="105" ry="88"/><text class="m1" x="500" y="196">live build</text><text class="m2" x="500" y="218">community project</text><text class="m3" x="500" y="194">Keramat Garden Library</text><text class="m4" x="500" y="218">achieved · 2020–21</text></g>
+      <div class="ffd"><svg class="ffc ls" viewBox="-14 18 1028 370" preserveAspectRatio="xMidYMid meet" role="img" aria-label="50 : 50 at Keramat, step by step. People: the community and Colllab both bring manpower and commit to a project. Skills: local trades and skills and cultural exchange from the community; architectural knowledge, the makelab and researchers from Colllab. Funding: crowd funding or a government fund from the community; student, community or research funding from Colllab. Sponsors: the space and site from the community, an industrial sponsor through Colllab. Achieved: the Keramat Garden Library, 2020–21.">
+ <g class="sd L"><g class="sp s2"><line x1="309" y1="144" x2="279" y2="59"/><circle cx="279" cy="59" r="4"/><text x="275" y="40" text-anchor="end">Local trades · skills</text></g><g class="sp s2"><line x1="278" y1="170" x2="200" y2="125"/><circle cx="200" cy="125" r="4"/><text x="190" y="125" text-anchor="end">Cultural exchange</text></g><g class="sp s5"><line x1="270" y1="200" x2="180" y2="200"/><circle cx="180" cy="200" r="4"/><text x="168" y="197" text-anchor="end">Crowd funding ·<tspan x="168" dy="18">government fund</tspan></text></g><g class="sp s3"><line x1="278" y1="230" x2="200" y2="275"/><circle cx="200" cy="275" r="4"/><text x="190" y="287" text-anchor="end">Space · site</text></g><g class="sp s1"><line x1="309" y1="256" x2="279" y2="341"/><circle cx="279" cy="341" r="4"/><text x="275" y="372" text-anchor="end">Manpower</text></g><circle class="rg" cx="330" cy="200" r="125"/><circle class="co k" cx="330" cy="200" r="58"/><text class="cs" x="330" y="194">Keramat</text><text class="cs sm" x="330" y="214">community</text></g>
+ <g class="sd R"><g class="sp s6"><line x1="691" y1="144" x2="721" y2="59"/><circle cx="721" cy="59" r="4"/><text x="725" y="40" text-anchor="start">Industrial sponsor</text></g><g class="sp s2"><line x1="722" y1="170" x2="800" y2="125"/><circle cx="800" cy="125" r="4"/><text x="810" y="125" text-anchor="start">Architectural knowledge</text></g><g class="sp s4"><line x1="730" y1="200" x2="820" y2="200"/><circle cx="820" cy="200" r="4"/><text x="832" y="197" text-anchor="start">Student · community ·<tspan x="832" dy="18">research funding</tspan></text></g><g class="sp s2"><line x1="722" y1="230" x2="800" y2="275"/><circle cx="800" cy="275" r="4"/><text x="810" y="287" text-anchor="start">Makelab · researchers</text></g><g class="sp s1"><line x1="691" y1="256" x2="721" y2="341"/><circle cx="721" cy="341" r="4"/><text x="725" y="372" text-anchor="start">Manpower</text></g><circle class="rg" cx="670" cy="200" r="125"/><circle class="co c" cx="670" cy="200" r="58"/><text class="cn" x="670" y="209">colllab</text></g>
+ <g class="mt"><ellipse cx="500" cy="200" rx="108" ry="90"/><text class="m1" x="500" y="196">Keramat Garden Library</text><text class="m2" x="500" y="218">live build · community project</text><text class="m3" x="500" y="196">Keramat Garden Library</text><text class="m4" x="500" y="218">achieved · 2020–21</text></g>
 </svg>
-      <div class="ffbw"><div class="ffb" role="img" aria-label="The same 50 : 50 at Keramat as one bar, Keramat at the left end and Colllab at the right. People and skills: local builders, live build specialists, material specialists and the makelab. Funding: local donation, crowd funding, a grant. Sponsors: the space and site from the community, an industrial sponsor for materials, roof and cabinets. Achieved: the Keramat Garden Library."><i class="bd k s1" style="left:26.5%;top:78px;height:112px;width:3%"></i><i class="bd s s1" style="left:48.5%;top:78px;height:112px;width:3%"></i><i class="bd c s1" style="left:68%;top:78px;height:112px;width:3%"></i><i class="bd k s3" style="left:18%;top:234px;height:24px;width:14%"></i><i class="bd c s3" style="left:66%;top:234px;height:24px;width:16%"></i><div class="tr up s1"><i class="hf k"></i><i class="hf c"></i></div><div class="pl k end s1" style="left:0%;top:40px;width:12%;height:40px">Community</div><div class="pl c end s1" style="left:88%;top:40px;width:12%;height:40px">Volunteers</div><div class="pl k dot s1" style="left:26.5%;top:40px;width:3%;height:40px"></div><div class="pl s dot s1" style="left:48.5%;top:40px;width:3%;height:40px"></div><div class="pl c dot s1" style="left:68%;top:40px;width:3%;height:40px"></div><p class="cp s1" style="left:20%;top:0px;width:15%">Local builders</p><p class="cp s1" style="left:42.5%;top:0px;width:15%">Live build specialists</p><p class="cp s1" style="left:61.5%;top:0px;width:16%">Material specialists · makelab</p><div class="tr mn"><i class="fl k s2"></i><i class="fl c s2"></i></div><p class="cp s2" style="left:4%;top:158px;width:26%">Local donation</p><p class="cp s2" style="left:37%;top:158px;width:26%">Crowd funding</p><p class="cp s2" style="left:70%;top:158px;width:26%">Grant</p><div class="pl k end s0" style="left:0%;top:190px;width:12%;height:46px">Keramat</div><div class="pl c end s0" style="left:88%;top:190px;width:12%;height:46px">Colllab</div><div class="pl lib s4x s4" style="left:36%;top:190px;width:28%;height:46px">Keramat Garden Library</div><p class="cp s4" style="left:36%;top:240px;width:28%">achieved · 2020–21</p><div class="pl k s3" style="left:18%;top:258px;width:14%;height:40px">Space · site</div><div class="pl c s3" style="left:66%;top:258px;width:16%;height:40px">Industrial sponsor</div><p class="cp s3" style="left:18%;top:300px;width:14%">a plot in the community garden</p><p class="cp s3" style="left:66%;top:300px;width:16%">materials · roof + cabinets</p></div></div>
-      <div class="ffl" aria-hidden="true"><b>50</b><b>50</b></div>
+<svg class="ffc pt" viewBox="-15 142 430 606" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="sd L"><g class="sp s1"><line x1="141" y1="326" x2="88" y2="309"/><circle cx="88" cy="309" r="4"/><text x="79" y="315" text-anchor="end">Manpower</text></g><g class="sp s2"><line x1="164" y1="295" x2="131" y2="250"/><circle cx="131" cy="250" r="4"/><text x="122" y="246" text-anchor="end">Local trades ·<tspan x="122" dy="20">skills</tspan></text></g><g class="sp s5"><line x1="200" y1="283" x2="200" y2="227"/><circle cx="200" cy="227" r="4"/><text x="200" y="193" text-anchor="middle">Crowd funding ·<tspan x="200" dy="20">government fund</tspan></text></g><g class="sp s2"><line x1="236" y1="295" x2="269" y2="250"/><circle cx="269" cy="250" r="4"/><text x="278" y="246" text-anchor="start">Cultural<tspan x="278" dy="20">exchange</tspan></text></g><g class="sp s3"><line x1="259" y1="326" x2="312" y2="309"/><circle cx="312" cy="309" r="4"/><text x="321" y="305" text-anchor="start">Space ·<tspan x="321" dy="20">site</tspan></text></g><circle class="rg" cx="200" cy="345" r="80"/><circle class="co k" cx="200" cy="345" r="48"/><text class="cs" x="200" y="342">Keramat</text><text class="cs sm" x="200" y="362">community</text></g><g class="mt"><ellipse cx="200" cy="450" rx="128" ry="66"/><text class="m1" x="200" y="446">Keramat Garden Library</text><text class="m2" x="200" y="470">live build</text><text class="m3" x="200" y="446">Keramat Garden Library</text><text class="m4" x="200" y="470">achieved · 2020–21</text></g><g class="sd R"><g class="sp s1"><line x1="141" y1="574" x2="88" y2="591"/><circle cx="88" cy="591" r="4"/><text x="79" y="597" text-anchor="end">Manpower</text></g><g class="sp s2"><line x1="164" y1="605" x2="131" y2="650"/><circle cx="131" cy="650" r="4"/><text x="122" y="646" text-anchor="end">Architectural<tspan x="122" dy="20">knowledge</tspan></text></g><g class="sp s4"><line x1="200" y1="617" x2="200" y2="673"/><circle cx="200" cy="673" r="4"/><text x="200" y="699" text-anchor="middle">Student · community ·<tspan x="200" dy="20">research funding</tspan></text></g><g class="sp s2"><line x1="236" y1="605" x2="269" y2="650"/><circle cx="269" cy="650" r="4"/><text x="278" y="646" text-anchor="start">Makelab ·<tspan x="278" dy="20">researchers</tspan></text></g><g class="sp s6"><line x1="259" y1="574" x2="312" y2="591"/><circle cx="312" cy="591" r="4"/><text x="321" y="587" text-anchor="start">Industrial<tspan x="321" dy="20">sponsor</tspan></text></g><circle class="rg" cx="200" cy="555" r="80"/><circle class="co c" cx="200" cy="555" r="48"/><text class="cn" x="200" y="563">colllab</text></g></svg>
+</div>
+      <div class="ffbw"><p class="ff55">50 : 50</p><div class="ffdsc" aria-live="polite"><span></span></div><div class="ffb"><div class="ffrow" role="group" aria-label="Steps, from both ends towards the project"><span class="end k">Keramat</span><button type="button" class="bs s1 k" data-s="1"><small>community</small><b>Manpower</b></button><button type="button" class="bs s2 k" data-s="2"><small>local sub-contractor</small><b>Skills</b></button><button type="button" class="bs s3 k" data-s="3"><small>community garden plot</small><b>Space · site</b></button><button type="button" class="bs s5 k" data-s="5"><small>crowd funding · government fund</small><b>Funding</b></button><button type="button" class="bs s7 mid" data-s="7"><small>achieved · 2020–21</small><b>Keramat Garden Library</b></button><button type="button" class="bs s6 c" data-s="6"><small>industrial sponsor</small><b>Sponsors</b></button><button type="button" class="bs s4 c" data-s="4"><small>student · community · research funding</small><b>Funding</b></button><button type="button" class="bs s2 c" data-s="2"><small>bent ply · modular bench</small><b>Skills</b></button><button type="button" class="bs s1 c" data-s="1"><small>researchers</small><b>Manpower</b></button><span class="end c">Colllab</span></div></div></div>
     </div>
-  </div>
+  </div></div>
 </section>
 <script>
-{const ff=document.getElementById('how-5050-detail'),bs=[...ff.querySelectorAll('.ffst button')],bw=ff.querySelector('.ffbw');
+{const ff=document.getElementById('how-5050-detail'),fr=ff.querySelector('.ffr'),bs=[...ff.querySelectorAll('.ffrow .bs')];
  let cur=-1;
+ const SF='Space and funding come together: the community offers a plot in the community garden and raises crowd funding or a government fund; Colllab acquires student, community or research funding.',D=[['','The Keramat community and Colllab start apart, each with what it can bring.'],
+  ['','Both the community and Colllab commit, forming a project with a shared understanding of how long it will take.'],
+  ['','Mapping the skill sets on both sides, a local sub-contractor and our bent ply and modular benches, then making drawings and models together for participatory understanding and design.'],
+  ['',SF],['',SF],['',SF],
+  ['','With the project officially on, an industrial sponsor joins for materials, roof and cabinets.'],
+  ['','The Keramat Garden Library, built together, 2020–21.']],dsc=ff.querySelector('.ffdsc');
  function set(n){if(n===cur)return;cur=n;ff.dataset.s=n;bs.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===n)));
-  ff.querySelectorAll('.ffc .sp').forEach(g=>g.classList.toggle('cur',g.classList.contains('s'+n)))}
+  ff.querySelectorAll('.ffc .sp,.ffrow .bs').forEach(g=>{const k=+(g.getAttribute('class').match(/\bs(\d)\b/)||[0,9])[1];g.classList.toggle('cur',k===n);g.classList.toggle('done',k<n)});
+  if(dsc._w!==D[n][1]){dsc._w=D[n][1];dsc.classList.add('out');clearTimeout(dsc._t);dsc._t=setTimeout(()=>{dsc.lastChild.textContent=dsc._w;dsc.classList.remove('out')},250)}}
  /* scroll steps: the section is tall, the two diagrams stay on screen while it scrolls past */
- function onScroll(){const r=ff.getBoundingClientRect(),run=r.height-innerHeight;if(run<=0)return;const p=Math.min(1,Math.max(0,-r.top/run));
-  set(p<.1?0:p<.32?1:p<.54?2:p<.76?3:4)}
+ function onScroll(){const r=fr.getBoundingClientRect(),run=r.height-innerHeight;if(run<=0)return;const p=Math.min(1,Math.max(0,-r.top/run));
+  set([.06,.19,.32,.45,.58,.71,.84].filter(x=>p>=x).length)}
  addEventListener('scroll',onScroll,{passive:true});
  /* a click jumps to that step */
- bs.forEach(b=>b.onclick=()=>{const r=ff.getBoundingClientRect(),run=r.height-innerHeight,mid=[0,.21,.43,.65,.9][+b.dataset.s];scrollTo({top:scrollY+r.top+run*mid,behavior:'smooth'})});
- /* the bar is drawn 860 px wide; on smaller screens it is scaled to fit */
- function fit(){const w=bw.clientWidth,h=innerHeight-72;bw.firstElementChild.style.setProperty('--z',Math.max(.66,Math.min(1,w/860,h*.32/340)).toFixed(3))}
- addEventListener('resize',fit);fit();set(0);onScroll()}
+ bs.forEach(b=>b.onclick=()=>{const r=fr.getBoundingClientRect(),run=r.height-innerHeight,mid=[0,.12,.25,.38,.51,.64,.77,.93][+b.dataset.s];scrollTo({top:scrollY+r.top+run*mid,behavior:'smooth'})});
+ set(0);onScroll()}
 </script>
 <section class="band" id="lab" aria-labelledby="lab-h">
   <div class="in labb">
-    <div><p class="lab">The lab</p><h2 class="wide" id="lab-h">lab <b>where experiments happen</b></h2></div>
+    <div><p class="lab">The lab</p><h2 class="wide" id="lab-h">lab <b>where experiments happen</b></h2><p class="labw">Makelab · UCSI University</p></div>
     <div>
       <p>Learn to do more. Learn to make things happen. Colllab is a space to upskill ourselves, exchange knowledge and activate the skills we have acquired beyond the classroom: from individual capabilities to collective possibilities.</p>
       <p>Prototypes are tested at full size, games are played before they are printed, and every live build starts as a trial with the people who will use it.</p>
@@ -603,8 +631,9 @@ footer{border-top:1px solid var(--line)}
     </div>
   </div>
   <div class="in mkx">
-    <div class="mkh"><h3 class="wide">Makelab <span>×</span> Colllab</h3><p>We work in close support with Makelab, our base at UCSI University’s School of Architecture and Built Environment. It is where our projects are cut, prototyped and tested at full size before they go to site, and where members train on the tools.</p></div>
+    <div class="mkh"><p>We work in close support with Makelab, our base at UCSI University’s School of Architecture and Built Environment. It is where our projects are cut, prototyped and tested at full size before they go to site, and where members train on the tools.</p></div>
     <div class="mkv">
+      <figure><video muted loop playsinline autoplay preload="metadata" poster="img/mk-bentply.jpg" src="img/mk-bentply.mp4"></video><figcaption><b>Bent ply</b> · the curved columns, laminated over a formwork in Makelab</figcaption></figure>
       <figure><video muted loop playsinline autoplay preload="metadata" poster="img/mk-keramat-assembly.jpg" src="img/mk-keramat-assembly.mp4"></video><figcaption><b>Keramat Garden Library</b> · the assembly sequence, worked out in Makelab</figcaption></figure>
       <figure><video muted playsinline controls preload="none" poster="img/mk-keramat-film.jpg" src="img/mk-keramat-film.mp4"></video><figcaption><b>Assemble to Assembly</b> · the Keramat film, from Makelab prototypes to the live build</figcaption></figure>
     </div>
@@ -612,10 +641,12 @@ footer{border-top:1px solid var(--line)}
 </section>
 <style>
 .mkx{margin-top:clamp(48px,7vw,96px);border-top:1px solid var(--line);padding-top:clamp(28px,4vw,48px)}
-.mkh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:24px}
+.mkh{margin-bottom:24px}
 .mkh h3{font-size:clamp(44px,6vw,80px);margin:0;line-height:.95}.mkh h3 span{color:var(--mute)}
 .mkh p{margin:0;max-width:34em;color:#cfcfc9;font-size:clamp(16px,1.4vw,19px)}
-.mkv{display:grid;grid-template-columns:1fr 1.6fr;gap:6px}
+.mkv{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:6px}
+@media (max-width:760px){.mkv{grid-template-columns:1fr}}
+.labw{margin:10px 0 0;font-size:clamp(15px,1.3vw,18px);letter-spacing:.04em;color:var(--mute)}
 .mkv figure{margin:0}.mkv video{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#f5f5f2}
 .mkv figure:last-child video{background:#000;object-fit:contain}
 .mkv figcaption{font-size:13px;color:var(--mute);padding-top:8px}.mkv figcaption b{color:var(--ink)}
