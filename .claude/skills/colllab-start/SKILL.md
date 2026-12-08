@@ -26,7 +26,7 @@ Run these in order before editing anything. Keep narration short; give Doris one
 
 ## 4. Run the site locally
 - Start the server from Bash in the background (the preview launcher can't read ~/Documents):
-  `python3 -m http.server 8765` run from the repo folder, `run_in_background: true`.
+  `python3 .claude/serve.py` (no-cache, so a normal refresh shows the latest edit) run from the repo folder, `run_in_background: true`.
 - Open http://localhost:8765/ in the browser pane with `navigate`.
 
 ## 5. Brief Doris (one short message)

@@ -10,7 +10,7 @@ This repository **is** the Colllab website, live at **https://colllab-my.github.
 
 ## Start, check, publish
 Three project skills in `.claude/skills/` (Doris can just say the words):
-- **colllab-start** — "start the site": pull the latest, check the SSD and Drop here, run the site at http://localhost:8765 (`python3 -m http.server 8765` from Bash in the background), brief Doris.
+- **colllab-start** — "start the site": pull the latest, check the SSD and Drop here, run the site at http://localhost:8765 (`python3 .claude/serve.py` from Bash in the background; it tells the browser not to keep old copies), brief Doris.
 - **colllab-check** — "check the site": a fresh reviewer agent tests every page, photo, film and the phone layout; report to `00 Master/_Reports/`. Its `page-check.js` and `media-check.py` also do the quick check after small changes.
 - **colllab-publish** — after each change, or "publish": review, commit, push to `main`, confirm it's live.
 
@@ -21,7 +21,7 @@ Three project skills in `.claude/skills/` (Doris can just say the words):
   - `c-<id>.jpg` project hero photo; `pv-<id>.mp4/.jpg` and `film-unreel.mp4/.jpg` project films + posters (1280 px, no sound, H.264 crf 23).
   - `s-<id>-<ect|ate|ive><n>.jpg` chapter photos for Collect / Collate / Collective (n=0 is the large one, 2000 px; others 1300 px).
   - `b-*`, plain `<id>.jpg`, `x-*` older gallery photos (only Duologue still shows a gallery).
-  - `mk-keramat-film.*`, `mk-keramat-assembly.*` = SSD `00 Master/03 Media/keramat/v00.*` and `wooden-joinery/v00.*`.
+  - `mk-lab.mp4/.jpg` the About lab film (25 s loop): Keramat bent ply (from SSD `00 Master/03 Media/keramat/v00`, 54–64 s) → mixing and ramming earth bricks (Re-imagining Charcoal, April 19 Ram Earth Workshop DSCF4937 4–10 s, IMG_2916 6–15 s).
 - `.nojekyll` keeps GitHub from processing the files.
 
 ## Data inside index.html

@@ -57,7 +57,6 @@ Final reply: the PASS/NOT READY line, blocking items, counts per section, the re
 
 ## Known items (8 Dec 2026, so they aren't reported as new)
 - Many chapter photos are smaller than the rule (720–1080 px, from small originals). `s-unreel-ate0.jpg` (the large Collate photo on Unreel) is only 469 px.
-- `mk-keramat-film.mp4` still has a sound track (it plays with controls, muted) and is 15.7 MB; `mk-keramat-assembly.mp4` is 960 px.
 - On phones: captions 12.5 px, chapter numbers 13 px, timeline counts 11 px; 社计手 wraps onto two lines in the header.
 - Timeline shows "Details to confirm" (an open entry, see CLAUDE.md Still open).
 Remove a line here when it's fixed.

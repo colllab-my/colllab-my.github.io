@@ -101,7 +101,9 @@ header nav a:hover,header nav a[aria-current]{text-decoration:underline;text-und
 .ph{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
 .ph h2{font-size:clamp(48px,8vw,96px);margin:0}
 .ph p{margin:0;color:var(--mute);max-width:36ch}
-.posts{display:flex;gap:6px;height:max(560px,calc(100svh - 72px))}
+/* the strip fills the screen under the header and the filter row (Doris, 8 Dec) */
+.pja{display:block;scroll-margin-top:78px}
+.posts{display:flex;gap:6px;height:max(300px,calc(100svh - var(--hh,80px) - 6px - var(--cfh,70px) - 6px))}
 .post{flex:1 1 0;position:relative;border:0;padding:0;background:#1b1b1a;cursor:pointer;overflow:hidden;text-align:left;transition:flex-grow .6s cubic-bezier(.3,.7,.3,1);transform-origin:50% 100%}
 /* the photo never moves: it is always as wide as an open post and stays centred, so opening a post only reveals more of it */
 .post>img,.post>video{position:absolute;top:0;left:50%;width:var(--ow,100%);max-width:none;height:100%;transform:translateX(-50%);object-fit:cover;transition:filter .5s;filter:grayscale(1) brightness(.45)}
@@ -114,11 +116,13 @@ header nav a:hover,header nav a[aria-current]{text-decoration:underline;text-und
 .post .v{position:absolute;left:50%;bottom:16px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;text-orientation:sideways;white-space:nowrap;font-weight:700;font-size:15px;transition:opacity .3s}
 .post .v small{font-weight:400;color:var(--mute);margin-top:10px;font-size:13px}
 /* the words sit on a bar that fades from black to clear over the bottom of the photo, and rise into place from below */
-.post .d{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;padding:70px 26px 24px;text-shadow:0 1px 12px rgba(0,0,0,.6);background:linear-gradient(to top,rgba(11,11,11,.72) 0%,rgba(11,11,11,.35) 55%,rgba(11,11,11,0) 100%);opacity:0;transition:opacity .45s ease}
+.post .d{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;max-height:100%;overflow:hidden;padding:60px 26px 22px;text-shadow:0 1px 12px rgba(0,0,0,.6);background:linear-gradient(to top,rgba(11,11,11,.72) 0%,rgba(11,11,11,.35) 55%,rgba(11,11,11,0) 100%);opacity:0;transition:opacity .45s ease}
 .post .d>*{transform:translateY(26px);opacity:0;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .5s ease}
 .post.on .d>*{transform:none;opacity:1}
 .post.on .d>*:nth-child(1){transition-delay:.15s}.post.on .d>*:nth-child(2){transition-delay:.22s}.post.on .d>*:nth-child(3){transition-delay:.29s}.post.on .d>*:nth-child(4){transition-delay:.36s}.post.on .d>*:nth-child(5){transition-delay:.43s}
-.post .d b{display:block;font-size:clamp(30px,3.4vw,48px)}
+.post .d b{display:block;font-size:clamp(30px,3.4vw,48px);line-height:.95}
+@media (max-height:700px){.post .d p{-webkit-line-clamp:2}.post .d b{font-size:clamp(26px,3vw,38px)}}
+@media (max-height:520px){.post .d p{display:none}}
 .post .d span{display:block;color:var(--mute);font-size:14px;margin:6px 0 10px}
 .post .d i{font-style:normal;text-decoration:underline;text-underline-offset:5px}
 /* the open post: wider, the photo whole on top as a landscape, the words in their own band below it (Doris, 8 Dec 11:21) */
@@ -137,6 +141,7 @@ header nav a:hover,header nav a[aria-current]{text-decoration:underline;text-und
 @media (max-width:760px){
  .posts{flex-direction:column;height:auto}
  .post{flex:none;height:64px;transition:height .5s cubic-bezier(.3,.7,.3,1)}
+ .posts.nt .post{transition:none}
  .post .v{writing-mode:horizontal-tb;transform:none;left:16px;bottom:auto;top:50%;translate:0 -50%;display:flex;gap:10px;align-items:baseline}
  .post .v small{margin:0}
  .post.on{height:calc(62vw + 200px)}
@@ -201,7 +206,7 @@ header nav a:hover,header nav a[aria-current]{text-decoration:underline;text-und
 .story .ccc{border-top:1px solid var(--line);padding:22px 0 4px;margin-top:22px;max-width:62ch}
 .story .ccc h3{font-size:clamp(26px,2.6vw,36px);margin:0 0 10px}
 .story .ccc h3 span{font-family:var(--f);font-stretch:100%;font-weight:400;font-size:14px;color:var(--mute);margin-left:6px}/* reading size as on Doris's site (~13.7 px) */
-.post .d p{font-size:13.7px;line-height:1.6;margin:0 0 12px;max-width:62ch;color:var(--ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.post .d p{font-size:14px;line-height:1.55;margin:0 0 10px;max-width:62ch;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px;margin-top:40px}
 .gal img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .hero{position:relative;display:block;min-height:calc(100svh - 72px);background:#1b1b1a;overflow:hidden}
@@ -414,12 +419,22 @@ h1 .sub,.post .d b .sub{display:block;font-family:var(--f);font-stretch:100%;fon
 @media (max-width:760px){.rat .in{grid-template-columns:1fr}}
 .rat .nx{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:clamp(36px,5vw,64px);grid-template-columns:none}
 .rat .nx a{font-weight:700;font-size:clamp(17px,1.6vw,20px);text-underline-offset:6px}
-.labb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:end}
-.labb h2{font-size:clamp(52px,8vw,112px);margin:0}
+.labb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:stretch}
+/* right column: the words at the top, the film sits on the bottom line with the left column */
+.labb>div:last-child{display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.labb>div:last-child .labf{margin:0}
+.labb h2{font-size:clamp(52px,8vw,112px);margin:0;padding-bottom:.24em}
+.labb .labw{margin:0;font-size:clamp(15px,1.3vw,18px);letter-spacing:.04em;color:var(--mute)}
 .labb h2 b{display:block;color:var(--mute);font-weight:800}
-.labb p{margin:0 0 14px;max-width:34em;color:#cfcfc9;font-size:clamp(17px,1.5vw,20px)}
+.labb p{margin:0 0 14px;max-width:34em;color:#cfcfc9;font-size:16px}
 .labb .lk{display:flex;gap:24px;flex-wrap:wrap;margin-top:22px}
+.labf{margin:22px 0 0}.labf video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#1b1b1a}
+.labf figcaption{font-size:14px;color:var(--mute);padding-top:8px}
 .labb .lk a{font-weight:700;text-underline-offset:5px}
+.labb .lk .btn{text-decoration:none}
+.labt{margin-top:16px}
+/* About ends at the lab: no "Interested in collaborating?" band, only the footer line */
+#about.on~footer>.band{display:none}
 @media (max-width:760px){.labb{grid-template-columns:1fr}}
 footer{border-top:1px solid var(--line)}
 .cta{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
@@ -455,7 +470,7 @@ footer{border-top:1px solid var(--line)}
     </h1>
     <div class="mline" aria-live="off"><a class="fcap" id="fcap" href="#keramat"></a><p class="lt" id="lt"></p></div>
   </div>
-  <a class="down" href="#projects" onclick="event.preventDefault();document.getElementById('posts').scrollIntoView({behavior:'smooth',block:'start'})"><span>Scroll down for our selected projects</span><i aria-hidden="true"></i></a>
+  <a class="down" href="#projects" onclick="event.preventDefault();goProjects(true)"><span>Scroll down for our selected projects</span><i aria-hidden="true"></i></a>
 </section>
 
 <section class="anims" id="what" aria-label="What is colllab?">
@@ -467,10 +482,10 @@ footer{border-top:1px solid var(--line)}
   </div>
 </section>
 
-<section class="band" id="projects" aria-labelledby="pj-h">
+<section class="band" id="projects-sec" aria-labelledby="pj-h">
   <div class="in">
     <div class="ph"><h2 class="wide" id="pj-h">Selected projects</h2><p>Colllab initiated</p></div>
-    <div class="cf" id="cf" role="group" aria-label="Filter projects by category"></div>
+    <span id="projects" class="pja"></span><div class="cf" id="cf" role="group" aria-label="Filter projects by category"></div>
     <div class="posts" id="posts" role="list"></div>
   </div>
 </section>
@@ -537,6 +552,13 @@ footer{border-top:1px solid var(--line)}
    Each step lights one pair, from the two ends towards the middle; earlier pairs stay (grey), later ones wait (faint dashes) */
 .ffbw{width:100%;max-width:calc(1240px + 10vw);margin:0 auto;padding:0 max(5vw,16px);box-sizing:border-box}
 .ff55{margin:0 0 6px;text-align:center;font-family:var(--fd);font-stretch:62%;font-weight:800;font-size:clamp(28px,3vw,44px);line-height:1}
+.ffgo{position:absolute;right:max(5vw,16px);top:0;width:44px;height:44px;padding:8px;border:1px solid #55554f;background:none;color:var(--ink);cursor:pointer;animation:ffblink 1.6s ease-in-out infinite}
+.ffgo svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
+.ffgo:hover{border-color:var(--ink);animation-play-state:paused}
+@keyframes ffblink{0%,100%{opacity:1;transform:translateY(0)}50%{opacity:.25;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.ffgo{animation:none}}
+@media (max-width:760px){.ffgo{width:32px;height:32px;padding:6px;top:-4px}}
+.ffbw{position:relative}
 .ffdsc{margin:0 auto 12px;max-width:60ch;min-height:3.2em;text-align:center;transition:opacity .4s}
 .ffdsc b{display:block;font-family:var(--fd);font-stretch:62%;font-weight:800;font-size:clamp(20px,1.8vw,26px);line-height:1.1;margin-bottom:4px}
 .ffdsc span{display:block;font-size:14px;line-height:1.5;color:#cfcfc9}
@@ -587,7 +609,7 @@ footer{border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){.ffc .sd,.ffc .mt,.bs b,.bs small{transition:none}}
 </style>
 <section class="ff" id="how-5050-detail" data-s="0" aria-label="50 : 50 in detail">
-  <div class="ffhw"><div class="ffh"><div><p class="lab">50 : 50 in detail · at Keramat</p><h3>We match our resources with the community’s</h3></div><div><p class="ffp">Collaboration and participation in equal share, a strategic partnership: we put in our time, resources and hands; the community puts in theirs. Residents, owners and craftspeople decide with us, build with us and keep what is built.</p></div><a href="#keramat">Assemble to Assembly · Keramat Garden Library →</a></div></div>
+  <div class="ffhw"><div class="ffh"><div><p class="lab">50 : 50 in detail · at Keramat</p><h3>50 : 50 on strategic partnership</h3></div><div><p class="ffp">Collaboration and participation in equal share, a strategic partnership: we put in our time, resources and hands; the community puts in theirs. Residents, owners and craftspeople decide with us, build with us and keep what is built.</p></div><a href="#keramat">Assemble to Assembly · Keramat Garden Library →</a></div></div>
   <div class="ffr"><div class="ffs">
     <div class="ffm">
       <div class="ffd"><svg class="ffc ls" viewBox="-14 18 1028 370" preserveAspectRatio="xMidYMid meet" role="img" aria-label="50 : 50 at Keramat, step by step. People: the community and Colllab both bring manpower and commit to a project. Skills: local trades and skills and cultural exchange from the community; architectural knowledge, the makelab and researchers from Colllab. Funding: crowd funding or a government fund from the community; student, community or research funding from Colllab. Sponsors: the space and site from the community, an industrial sponsor through Colllab. Achieved: the Keramat Garden Library, 2020–21.">
@@ -597,7 +619,7 @@ footer{border-top:1px solid var(--line)}
 </svg>
 <svg class="ffc pt" viewBox="-15 142 430 606" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="sd L"><g class="sp s1"><line x1="141" y1="326" x2="88" y2="309"/><circle cx="88" cy="309" r="4"/><text x="79" y="315" text-anchor="end">Manpower</text></g><g class="sp s2"><line x1="164" y1="295" x2="131" y2="250"/><circle cx="131" cy="250" r="4"/><text x="122" y="246" text-anchor="end">Local trades ·<tspan x="122" dy="20">skills</tspan></text></g><g class="sp s5"><line x1="200" y1="283" x2="200" y2="227"/><circle cx="200" cy="227" r="4"/><text x="200" y="193" text-anchor="middle">Crowd funding ·<tspan x="200" dy="20">government fund</tspan></text></g><g class="sp s2"><line x1="236" y1="295" x2="269" y2="250"/><circle cx="269" cy="250" r="4"/><text x="278" y="246" text-anchor="start">Cultural<tspan x="278" dy="20">exchange</tspan></text></g><g class="sp s3"><line x1="259" y1="326" x2="312" y2="309"/><circle cx="312" cy="309" r="4"/><text x="321" y="305" text-anchor="start">Space ·<tspan x="321" dy="20">site</tspan></text></g><circle class="rg" cx="200" cy="345" r="80"/><circle class="co k" cx="200" cy="345" r="48"/><text class="cs" x="200" y="342">Keramat</text><text class="cs sm" x="200" y="362">community</text></g><g class="mt"><ellipse cx="200" cy="450" rx="128" ry="66"/><text class="m1" x="200" y="446">Keramat Garden Library</text><text class="m2" x="200" y="470">live build</text><text class="m3" x="200" y="446">Keramat Garden Library</text><text class="m4" x="200" y="470">achieved · 2020–21</text></g><g class="sd R"><g class="sp s1"><line x1="141" y1="574" x2="88" y2="591"/><circle cx="88" cy="591" r="4"/><text x="79" y="597" text-anchor="end">Manpower</text></g><g class="sp s2"><line x1="164" y1="605" x2="131" y2="650"/><circle cx="131" cy="650" r="4"/><text x="122" y="646" text-anchor="end">Architectural<tspan x="122" dy="20">knowledge</tspan></text></g><g class="sp s4"><line x1="200" y1="617" x2="200" y2="673"/><circle cx="200" cy="673" r="4"/><text x="200" y="699" text-anchor="middle">Student · community ·<tspan x="200" dy="20">research funding</tspan></text></g><g class="sp s2"><line x1="236" y1="605" x2="269" y2="650"/><circle cx="269" cy="650" r="4"/><text x="278" y="646" text-anchor="start">Makelab ·<tspan x="278" dy="20">researchers</tspan></text></g><g class="sp s6"><line x1="259" y1="574" x2="312" y2="591"/><circle cx="312" cy="591" r="4"/><text x="321" y="587" text-anchor="start">Industrial<tspan x="321" dy="20">sponsor</tspan></text></g><circle class="rg" cx="200" cy="555" r="80"/><circle class="co c" cx="200" cy="555" r="48"/><text class="cn" x="200" y="563">colllab</text></g></svg>
 </div>
-      <div class="ffbw"><p class="ff55">50 : 50</p><div class="ffdsc" aria-live="polite"><span></span></div><div class="ffb"><div class="ffrow" role="group" aria-label="Steps, from both ends towards the project"><span class="end k">Keramat</span><button type="button" class="bs s1 k" data-s="1"><small>community</small><b>Manpower</b></button><button type="button" class="bs s2 k" data-s="2"><small>local sub-contractor</small><b>Skills</b></button><button type="button" class="bs s3 k" data-s="3"><small>community garden plot</small><b>Space · site</b></button><button type="button" class="bs s5 k" data-s="5"><small>crowd funding · government fund</small><b>Funding</b></button><button type="button" class="bs s7 mid" data-s="7"><small>achieved · 2020–21</small><b>Keramat Garden Library</b></button><button type="button" class="bs s6 c" data-s="6"><small>industrial sponsor</small><b>Sponsors</b></button><button type="button" class="bs s4 c" data-s="4"><small>student · community · research funding</small><b>Funding</b></button><button type="button" class="bs s2 c" data-s="2"><small>bent ply · modular bench</small><b>Skills</b></button><button type="button" class="bs s1 c" data-s="1"><small>researchers</small><b>Manpower</b></button><span class="end c">Colllab</span></div></div></div>
+      <div class="ffbw"><p class="ff55">50 : 50</p><button class="ffgo" type="button" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg></button><div class="ffdsc" aria-live="polite"><span></span></div><div class="ffb"><div class="ffrow" role="group" aria-label="Steps, from both ends towards the project"><span class="end k">Keramat</span><button type="button" class="bs s1 k" data-s="1"><small>community</small><b>Manpower</b></button><button type="button" class="bs s2 k" data-s="2"><small>local sub-contractor</small><b>Skills</b></button><button type="button" class="bs s3 k" data-s="3"><small>community garden plot</small><b>Space · site</b></button><button type="button" class="bs s5 k" data-s="5"><small>crowd funding · government fund</small><b>Funding</b></button><button type="button" class="bs s7 mid" data-s="7"><small>achieved · 2020–21</small><b>Keramat Garden Library</b></button><button type="button" class="bs s6 c" data-s="6"><small>industrial sponsor</small><b>Sponsors</b></button><button type="button" class="bs s4 c" data-s="4"><small>student · community · research funding</small><b>Funding</b></button><button type="button" class="bs s2 c" data-s="2"><small>bent ply · modular bench</small><b>Skills</b></button><button type="button" class="bs s1 c" data-s="1"><small>researchers</small><b>Manpower</b></button><span class="end c">Colllab</span></div></div></div>
     </div>
   </div></div>
 </section>
@@ -617,40 +639,24 @@ footer{border-top:1px solid var(--line)}
  function onScroll(){const r=fr.getBoundingClientRect(),run=r.height-innerHeight;if(run<=0)return;const p=Math.min(1,Math.max(0,-r.top/run));
   set([.06,.19,.32,.45,.58,.71,.84].filter(x=>p>=x).length)}
  addEventListener('scroll',onScroll,{passive:true});
+ /* the blinking arrow: scroll on to the next step; after the last step, on to the next section */
+ ff.querySelector('.ffgo').onclick=()=>{const r=fr.getBoundingClientRect(),run=r.height-innerHeight;
+  if(cur>=7){scrollTo({top:scrollY+r.bottom-72,behavior:'smooth'});return}
+  const mid=[0,.12,.25,.38,.51,.64,.77,.93][cur+1];scrollTo({top:scrollY+r.top+run*mid,behavior:'smooth'})};
  /* a click jumps to that step */
  bs.forEach(b=>b.onclick=()=>{const r=fr.getBoundingClientRect(),run=r.height-innerHeight,mid=[0,.12,.25,.38,.51,.64,.77,.93][+b.dataset.s];scrollTo({top:scrollY+r.top+run*mid,behavior:'smooth'})});
  set(0);onScroll()}
 </script>
 <section class="band" id="lab" aria-labelledby="lab-h">
   <div class="in labb">
-    <div><p class="lab">The lab</p><h2 class="wide" id="lab-h">lab <b>where experiments happen</b></h2><p class="labw">Makelab · UCSI University</p></div>
+    <div><p class="lab">The lab</p><h2 class="wide" id="lab-h">lab <b>where experiments happen</b></h2><p class="labw">Makelab · UCSI University</p><ul class="pt labt" aria-label="What happens in the lab"><li>research</li><li>prototype</li><li>installation</li><li>exhibition</li><li>live build</li><li>publication</li></ul><p class="lk"><a class="btn cut" href="https://www.instagram.com/colllab.my/" target="_blank" rel="noopener">Work with us · @colllab.my →</a></p></div>
     <div>
-      <p>Learn to do more. Learn to make things happen. Colllab is a space to upskill ourselves, exchange knowledge and activate the skills we have acquired beyond the classroom: from individual capabilities to collective possibilities.</p>
-      <p>Prototypes are tested at full size, games are played before they are printed, and every live build starts as a trial with the people who will use it.</p>
-      <p class="lk"><a href="#about">Inside the lab →</a><a href="#contact">Work with us →</a></p>
-    </div>
-  </div>
-  <div class="in mkx">
-    <div class="mkh"><p>We work in close support with Makelab, our base at UCSI University’s School of Architecture and Built Environment. It is where our projects are cut, prototyped and tested at full size before they go to site, and where members train on the tools.</p></div>
-    <div class="mkv">
-      <figure><video muted loop playsinline autoplay preload="metadata" poster="img/mk-bentply.jpg" src="img/mk-bentply.mp4"></video><figcaption><b>Bent ply</b> · the curved columns, laminated over a formwork in Makelab</figcaption></figure>
-      <figure><video muted loop playsinline autoplay preload="metadata" poster="img/mk-keramat-assembly.jpg" src="img/mk-keramat-assembly.mp4"></video><figcaption><b>Keramat Garden Library</b> · the assembly sequence, worked out in Makelab</figcaption></figure>
-      <figure><video muted playsinline controls preload="none" poster="img/mk-keramat-film.jpg" src="img/mk-keramat-film.mp4"></video><figcaption><b>Assemble to Assembly</b> · the Keramat film, from Makelab prototypes to the live build</figcaption></figure>
+      <p>Working closely with Makelab, Colllab × Makelab is a space where you can upskill, exchange knowledge and activate the skills acquired beyond the classroom: from individual capabilities to collective possibilities.</p>
+      <figure class="labf"><video class="cut" muted loop playsinline autoplay preload="metadata" poster="img/mk-lab.jpg" src="img/mk-lab.mp4" aria-label="In Makelab: bent-ply columns for Keramat Garden Library, then mixing and ramming earth bricks for Re-imagining Charcoal"></video><figcaption>Bent ply for Keramat Garden Library · earth bricks rammed for Re-imagining Charcoal</figcaption></figure>
     </div>
   </div>
 </section>
 <style>
-.mkx{margin-top:clamp(48px,7vw,96px);border-top:1px solid var(--line);padding-top:clamp(28px,4vw,48px)}
-.mkh{margin-bottom:24px}
-.mkh h3{font-size:clamp(44px,6vw,80px);margin:0;line-height:.95}.mkh h3 span{color:var(--mute)}
-.mkh p{margin:0;max-width:34em;color:#cfcfc9;font-size:clamp(16px,1.4vw,19px)}
-.mkv{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:6px}
-@media (max-width:760px){.mkv{grid-template-columns:1fr}}
-.labw{margin:10px 0 0;font-size:clamp(15px,1.3vw,18px);letter-spacing:.04em;color:var(--mute)}
-.mkv figure{margin:0}.mkv video{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#f5f5f2}
-.mkv figure:last-child video{background:#000;object-fit:contain}
-.mkv figcaption{font-size:13px;color:var(--mute);padding-top:8px}.mkv figcaption b{color:var(--ink)}
-@media (max-width:760px){.mkh,.mkv{grid-template-columns:1fr}}
 </style>
 </main>
 
@@ -829,14 +835,14 @@ function loop(){if(played)return;seq.forEach(clearTimeout);seq=[];op.classList.r
   op.classList.add('wst');STAGE.play(()=>{played=true;op.classList.add('fin')})});}
 
 new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!sOn){sOn=true;loop()}else if(!v&&sOn){sOn=false;seq.forEach(clearTimeout);film.pause();if(!played){op.classList.remove('wst');window.STAGE&&STAGE.stop()}}},{threshold:.2}).observe(op);
-op.addEventListener('click',e=>{if(e.target.closest('a'))return;document.getElementById('projects').scrollIntoView()});
+op.addEventListener('click',e=>{if(e.target.closest('a'))return;goProjects(true)});
 function intro(){loop()}
 const host=document.getElementById('posts');
 /* what each post can show: its photos only, the one that best tells the project first (Doris, 8 Dec: photos, not films) */
 const media=p=>{const m=[];if(p.img)m.push({img:p.img});(p.gal||[]).forEach(g=>m.push({img:g}));return m};
 const SM=['c-creative-archival','c-shoka','c-star-of-the-sea','duologue-speakers','o-charcoal','o-gap-space','o-keramat','o-paws-eden','o-playscape','o-unreel'];/* phone-size copies in img/m/ (1200 px) */
 const ss=n=>SM.includes(n)?` srcset="img/m/${n}.jpg 1200w, img/${n}.jpg 2400w" sizes="(max-width:760px) 100vw, 75vw"`:'';
-host.innerHTML=P.map((p,i)=>{const m=media(p);return `<div class="post${i===5?' on':''}" role="listitem" tabindex="0" data-i="${i}" style="animation-delay:${i*70}ms" aria-label="${esc(p.n)}, ${esc(p.y)}">${p.img?`<img src="img/${p.img}.jpg"${ss(p.img)} alt="" loading="lazy"${p.fit?' style="object-fit:contain;background:#0f1531"':''}>`:`<span class="ty">${p.ty}</span>`}${false?`<span class="sel">${m.map((x,k)=>`<button type="button" class="cut" data-k="${k}" aria-pressed="${k===0}" aria-label="${x.film?'Build film':'Photo '+(k+1)}">${x.film?'▶ film':`<img src="img/${x.img}.jpg" alt="" loading="lazy">`}</button>`).join('')}</span>`:''}<span class="v">${esc(p.n)}<small>${esc(p.y)}</small></span><span class="d"><em class="ct">${esc(p.cat)}</em><b class="wide">${ttl(p.n)}</b><span>${esc(p.place)} · ${esc(p.y)}</span><p>${esc(p.t)}</p><i>Open project →</i></span></div>`}).join('');
+host.innerHTML=P.map((p,i)=>{const m=media(p);return `<div class="post${i===5?' on':''}" role="listitem" tabindex="0" data-i="${i}" style="animation-delay:${i*70}ms" aria-label="${esc(p.n)}, ${esc(p.y)}">${p.img?`<img src="img/${p.img}.jpg"${ss(p.img)} alt=""${p.fit?' style="object-fit:contain;background:#0f1531"':''}>`:`<span class="ty">${p.ty}</span>`}${false?`<span class="sel">${m.map((x,k)=>`<button type="button" class="cut" data-k="${k}" aria-pressed="${k===0}" aria-label="${x.film?'Build film':'Photo '+(k+1)}">${x.film?'▶ film':`<img src="img/${x.img}.jpg" alt="" loading="lazy">`}</button>`).join('')}</span>`:''}<span class="v">${esc(p.n)}<small>${esc(p.y)}</small></span><span class="d"><em class="ct">${esc(p.cat)}</em><b class="wide">${ttl(p.n)}</b><span>${esc(p.place)} · ${esc(p.y)}</span><p>${esc(p.t)}</p><i>Open project →</i></span></div>`}).join('');
 const B=[...host.children];
 /* every photo is drawn at the width of an open post, so it does not rescale or shift when its post opens */
 function postW(){const V=B.filter(b=>!b.classList.contains('off')).length||1,W=host.clientWidth,g=6*(V-1),grow=16;host.style.setProperty('--ow',Math.round((W-g)*grow/(grow+V-1))+'px')}
@@ -844,7 +850,9 @@ addEventListener('resize',postW);requestAnimationFrame(postW);
 /* five categories (from Colllab's own slide): publication · installation · activation · build · research */
 const CATS=['publication','installation','activation','build','research'];
 const cf=document.getElementById('cf');
+const cfh=()=>{const a=document.getElementById('projects'),b=document.getElementById('posts');document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');document.documentElement.style.setProperty('--cfh',(b.getBoundingClientRect().top-a.getBoundingClientRect().top)+'px')};addEventListener('resize',cfh);
 cf.innerHTML=['all',...CATS].map(c=>`<button type="button" data-c="${c}" aria-pressed="${c==='all'}">${c}<small>${c==='all'?P.length:P.filter(p=>p.cat===c).length}</small></button>`).join('');
+cfh();
 cf.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{const c=btn.dataset.c;
  cf.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
  B.forEach((b,i)=>b.classList.toggle('off',c!=='all'&&P[i].cat!==c));
@@ -859,19 +867,27 @@ new IntersectionObserver(es=>{pvis=es[0].isIntersecting},{threshold:.35}).observ
 ['pointermove','pointerdown','focusin','wheel'].forEach(ev=>host.addEventListener(ev,()=>{phold=Date.now()+10000},{passive:true}));
 setInterval(()=>{if(R||!pvis||document.hidden||Date.now()<phold||!matchMedia('(min-width:761px)').matches)return;
  const V=B.filter(b=>!b.classList.contains('off'));if(V.length<2)return;const i=V.findIndex(b=>b.classList.contains('on'));act(B.indexOf(V[(i+1)%V.length]))},4500);
+/* phones: the card whose top has passed 60% of the screen opens as you scroll; the page is shifted so nothing jumps */
+const mob=()=>matchMedia('(max-width:760px)').matches;
+function actKeep(i){const b=B[i];if(!b||b.classList.contains('on'))return;const t0=b.getBoundingClientRect().top;
+ if(mob())host.classList.add('nt');act(i);const d=b.getBoundingClientRect().top-t0;if(d)scrollBy(0,d);
+ if(mob())requestAnimationFrame(()=>requestAnimationFrame(()=>host.classList.remove('nt')))}
+let mt=0,mlock=0;addEventListener('scroll',()=>{if(!mob()||mt||Date.now()<mlock)return;mt=requestAnimationFrame(()=>{mt=0;
+ const V=B.filter(b=>!b.classList.contains('off'));if(!V.length)return;const line=innerHeight*.6;
+ const r=host.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+ let k=V[0];for(const b of V){if(b.getBoundingClientRect().top<line)k=b}actKeep(B.indexOf(k))})},{passive:true});
 function pick(b,p,k){const x=media(p)[k],old=b.firstElementChild;let el;
  if(x.film){el=document.createElement('video');el.muted=true;el.playsInline=true;el.src=x.film.src;el.addEventListener('loadedmetadata',()=>{if(x.film.a)el.currentTime=x.film.a});el.addEventListener('timeupdate',()=>{if(x.film.b&&el.currentTime>=x.film.b)el.currentTime=x.film.a});el.loop=true;el.play().catch(()=>{})}
  else{el=document.createElement('img');el.src=`img/${x.img}.jpg`;el.alt=''}
  b.replaceChild(el,old);b.querySelectorAll('.sel button').forEach(s=>s.setAttribute('aria-pressed',String(+s.dataset.k===k)))}
 B.forEach((b,i)=>{
  b.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)act(i)});
- b.addEventListener('focusin',()=>act(i));
+ b.addEventListener('focusin',()=>actKeep(i));
  b.querySelectorAll('.sel button').forEach(s=>s.addEventListener('click',e=>{e.stopPropagation();act(i);pick(b,P[i],+s.dataset.k)}));
- b.addEventListener('click',()=>{if(b.classList.contains('on'))location.hash=P[i].id;else act(i)});
+ b.addEventListener('pointerdown',()=>{b._was=b.classList.contains('on');mlock=Date.now()+700});
+ b.addEventListener('click',()=>{const was=b._was!==undefined?b._was:b.classList.contains('on');b._was=undefined;if(was)location.hash=P[i].id;else{mlock=Date.now()+1000;actKeep(i);if(mob()){const t=b.getBoundingClientRect().top-innerHeight*.22;if(Math.abs(t)>20)scrollBy({top:t,behavior:'smooth'})}}});
  b.addEventListener('keydown',e=>{if(e.target!==b)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();location.hash=P[i].id;return}const d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;if(d){e.preventDefault();B[(i+d+B.length)%B.length].focus()}});
 });
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rise');io.unobserve(e.target)}}),{threshold:.25});
-io.observe(host);
 const pv=document.getElementById('pv'),home=document.getElementById('home'),about=document.getElementById('about');
 /* project pages, curated 8 Dec: each stage (collect, collate, collective) gets its own photos from the SSD folders of that stage, captioned with what and when */
 const SP={"keramat": {"ect": [["s-keramat-ect0", "Measuring the site with Pak Halim and the builder, 1 Nov 2020"], ["s-keramat-ect1", "Marking out the slab, 1 Nov 2020"], ["s-keramat-ect2", "The community garden that hosts the library, Nov 2020"]], "ate": [["s-keramat-ate0", "Assembly workshop on site, 12 Dec 2020"], ["s-keramat-ate1", "Bench workshop at Makelab, 27 Nov 2020"], ["s-keramat-ate2", "Assembly workshop on site, 16 Dec 2020"], ["s-keramat-ate3", "Assembly workshop on site, 13 Dec 2020"]], "ive": [["s-keramat-ive0", "The finished library, January 2021"], ["s-keramat-ive1", "Reading on the library floor, January 2021"], ["s-keramat-ive2", "Shelves at child height"], ["s-keramat-ive3", "The garden library in its neighbourhood, from above"]]}, "playscape": {"ect": [["s-playscape-ect0", "Site visit with the villagers, 4 Oct 2020"], ["s-playscape-ect1", "Community meeting at the village office, 3 Oct 2020"], ["s-playscape-ect2", "The old tin dredge beside the site, Oct 2020"]], "ate": [["s-playscape-ate0", "Build workshop, 20 Dec 2020"], ["s-playscape-ate1", "Build workshop, 23 Dec 2020"], ["s-playscape-ate2", "Build workshop, 26 Dec 2020"], ["s-playscape-ate3", "Build workshop, 27 Dec 2020"]], "ive": [["s-playscape-ive0", "Children trying the playscape on its first day"], ["s-playscape-ive1", "Villagers and students wheeling the frames into place"], ["s-playscape-ive2", "Everyone who built it, 27 Dec 2020"], ["s-playscape-ive3", "Timber decks and nets, finished"]]}, "paws-eden": {"ect": [["s-paws-eden-ect0", "Interviewing the shelter owner, Oct 2022"], ["s-paws-eden-ect1", "The shelter yard, 13 Jun 2022"], ["s-paws-eden-ect2", "Reviewing models with the shelter owner, 6 Aug 2022"]], "ate": [["s-paws-eden-ate0", "Full-size bamboo prototype, 27 Aug 2022"], ["s-paws-eden-ate1", "Testing a Goodwheel wheelchair with its owner"], ["s-paws-eden-ate2", "Testing bamboo joints"], ["s-paws-eden-ate3", "Raising the bamboo posts on site"]], "ive": [["s-paws-eden-ive0", "Shelter dogs on the new raised floor"], ["s-paws-eden-ive1", "The bamboo dog house, finished"], ["s-paws-eden-ive2", "Students, the shelter owner and C.A.S.H on the last build day"], ["s-paws-eden-ive3", "Rope-lashed bamboo joint"]]}, "star-of-the-sea": {"ect": [["s-star-of-the-sea-ect0", "Pangkor waterfront, Nov 2023"], ["s-star-of-the-sea-ect1", "Community meeting with parents and teachers, 13 Nov 2023"], ["s-star-of-the-sea-ect2", "Pricing materials at the timber supplier, 14 Nov 2023"], ["s-star-of-the-sea-ect3", "The kindergarten classroom before the work, Nov 2023"]], "ate": [["s-star-of-the-sea-ate0", "Lantern workshop with the kindergarten, Sep 2023"], ["s-star-of-the-sea-ate1", "Cutting lantern shapes"], ["s-star-of-the-sea-ate2", "Lanterns, made together"]], "ive": [["s-star-of-the-sea-ive0", "Building furniture for the kindergarten, 10 Dec 2023"], ["s-star-of-the-sea-ive1", "Cutting boards on site, 10 Dec 2023"], ["s-star-of-the-sea-ive2", "Printing Colllab T-shirts with volunteers, 9 Dec 2023"]]}, "unreel": {"ect": [["s-unreel-ect0", "With the boat builder at work, Jun 2023"], ["s-unreel-ect1", "Anchovies drying on the jetty, Jul 2023"], ["s-unreel-ect2", "Inside a hull under construction"], ["s-unreel-ect3", "A purse seiner back at the jetty, Jul 2023"]], "ate": [["s-unreel-ate0", "Hauling anchovies on a Pangkor purse seiner"], ["s-unreel-ate1", "Presenting the trade drawings to the boat builders"], ["s-unreel-ate2", "A model of the boatyard and its parts"], ["s-unreel-ate3", "A hull on the slipway"]], "ive": [["s-unreel-ive0", "The living museum installed along the jetty, Jan 2024"], ["s-unreel-ive1", "Trade drawings: the Pangkor fish farm"], ["s-unreel-ive2", "Reel Life Pangkor at Eslite, Kuala Lumpur, Aug 2023"], ["s-unreel-ive3", "Detail of the boatyard model"]]}, "charcoal": {"ect": [["s-charcoal-ect0", "Inside a charcoal kiln hall, Kuala Sepetang, Aug 2024"], ["s-charcoal-ect1", "A kiln mouth, mangrove logs stacked inside"], ["s-charcoal-ect2", "Mangrove logs waiting for the kiln"], ["s-charcoal-ect3", "Smoke from a firing kiln"]], "ate": [["s-charcoal-ate0", "Sorting charcoal grades with the kiln owner, Jan 2025"], ["s-charcoal-ate1", "Students at the kiln yard, Jan 2025"], ["s-charcoal-ate2", "Bakau logs, the raw material"], ["s-charcoal-ate3", "Clay kiln wall, studied for the bricks"]], "ive": [["s-charcoal-ive0", "Eco-material showcase at the UEL graduation exhibition, Jun 2025"], ["s-charcoal-ive1", "Sharing the work back with the community"], ["s-charcoal-ive2", "Charcoal samples and test pieces"], ["s-charcoal-ive3", "A charcoal-composite tile"]]}, "shoka": {"ect": [["s-shoka-ect0", "Pangkor’s fishing village"], ["s-shoka-ect1", "Walking the village, 10 Aug 2024"], ["s-shoka-ect2", "At an anchovy processor"]], "ate": [["s-shoka-ate0", "A villager explains the village"], ["s-shoka-ate1", "Playing Sho’ka in teams"], ["s-shoka-ate2", "Presenting with the cards"]], "ive": [["s-shoka-ive0", "Everyone at Village Vision, Aug 2024"], ["s-shoka-ive1", "Teams with their Sho’ka cards"], ["s-shoka-ive2", "Pitching ideas for the village"]]}, "gap-space": {"ect": [["s-gap-space-ect0", "Pasar Batu 4½, vegetable row, 22 Sep 2024"], ["s-gap-space-ect1", "Pasar Batu 4½, poultry and seafood, 22 Sep 2024"], ["s-gap-space-ect2", "Pasar Batu 4½, vegetable row, 22 Sep 2024"]], "ate": [["s-gap-space-ate0", "Our stall, built for the empty market hall"], ["s-gap-space-ate1", "Natural-dye results from market waste"], ["s-gap-space-ate2", "Weighing at a pasar stall"], ["s-gap-space-ate3", "Cooking a hawker’s recipe"]], "ive": [["s-gap-space-ive0", "Hawkers, students and Colllab at Rasa Pasar"], ["s-gap-space-ive1", "Cooking together in the market"], ["s-gap-space-ive2", "A hawker at the Gap_Space stall"], ["s-gap-space-ive3", "Sharing the work back, with talks and films"]]}, "creative-archival": {"ect": [["s-creative-archival-ect0", "NUS College students at a vegetable stall"], ["s-creative-archival-ect1", "Listening to the hawkers"], ["s-creative-archival-ect2", "Briefing before going into the market"]], "ate": [["s-creative-archival-ate0", "Natural dye from market produce"], ["s-creative-archival-ate1", "Drying the dyed cloth in the market hall"], ["s-creative-archival-ate2", "Silk-screen printing the findings"]], "ive": [["s-creative-archival-ive0", "The finished cloths, shown in the market"], ["s-creative-archival-ive1", "Everyone, with the work"], ["s-creative-archival-ive2", "Where it began: the Reel Life Archival homecoming exhibition, Pangkor, Dec 2023"]]}};
@@ -924,10 +940,12 @@ function route(){const h=location.hash.slice(1),i=P.findIndex(p=>p.id===h);tlv.c
  if(h==='timeline'){home.style.display='none';pv.classList.remove('on');about.classList.remove('on');scrollTo(0,0);document.querySelector('header nav a[href="#timeline"]').setAttribute('aria-current','page');document.title='Timeline · Colllab 社计手'}
  else if(i>=0){proj(i);home.style.display='none';about.classList.remove('on');pv.classList.add('on');scrollTo(0,0);document.title=P[i].n+' · Colllab'}
  else if(h==='about'||h.startsWith('how-')){home.style.display='none';pv.classList.remove('on');about.classList.add('on');scrollTo(0,0);if(h!=='about')requestAnimationFrame(()=>{const t=document.getElementById(h);t&&t.scrollIntoView()});document.querySelector('header nav a[href="#about"]').setAttribute('aria-current','page');document.title='About · Colllab 社计手'}
- else{const was=home.style.display==='none';home.style.display='';pv.classList.remove('on');about.classList.remove('on');document.title='Colllab 社计手';if(was&&h){const t=document.getElementById(h);t&&t.scrollIntoView()}}
+ else{const was=home.style.display==='none';home.style.display='';pv.classList.remove('on');about.classList.remove('on');document.title='Colllab 社计手';if(was&&h){requestAnimationFrame(()=>{if(h==='projects')return goProjects(false);const t=document.getElementById(h);t&&t.scrollIntoView()})}}
 }
 /* a refresh always starts at the top with the opening (Doris, 8 Dec 11:59): the browser does not restore the old scroll
    position, and a homepage section in the address (#projects, #what, #contact…) is dropped; project, About and Timeline links still open their page */
+function goProjects(smooth){const a=document.getElementById('projects');if(!a||document.getElementById('home').style.display==='none')return;const tgt=()=>Math.round(a.getBoundingClientRect().top+scrollY-document.querySelector('header').offsetHeight-6);scrollTo({top:tgt(),behavior:smooth?'smooth':'auto'});let n=0;const fix=()=>{const t=tgt();if(Math.abs(scrollY-t)>2&&n++<4){scrollTo({top:t});setTimeout(fix,250)}};setTimeout(fix,smooth?1100:120)}
+document.querySelectorAll('header nav a[href="#projects"]').forEach(l=>l.addEventListener('click',e=>{if(document.getElementById('home').style.display!=='none'){e.preventDefault();goProjects(true)}}));
 try{history.scrollRestoration='manual'}catch(e){}
 if(['projects','what','top','contact','home'].includes(location.hash.slice(1))){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 if(!location.hash)scrollTo(0,0);
