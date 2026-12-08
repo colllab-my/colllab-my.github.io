@@ -78,6 +78,8 @@ header nav a:hover,header nav a[aria-current]{text-decoration:underline;text-und
 @keyframes bob{50%{transform:translate(-50%,6px)}}
 .replay{position:absolute;left:max(5vw,16px);bottom:20px;background:none;border:0;color:var(--mute);font-size:14px;padding:12px 0;cursor:pointer;z-index:2}
 .replay:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+/* the wordmark slides sideways in the last scene; keep its box from widening the page on phones and tablets */
+#top{overflow-x:clip}
 .logo{--h:clamp(40px,12vw,180px);display:flex;align-items:flex-end;justify-content:center;height:var(--h)}
 .logo svg{height:100%;width:auto;fill:var(--ink);overflow:visible}
 .logo svg path{transform-box:fill-box}
