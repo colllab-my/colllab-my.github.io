@@ -21,14 +21,19 @@ Three project skills in `.claude/skills/` (Doris can just say the words):
   - `c-<id>.jpg` project hero photo; `pv-<id>.mp4/.jpg` and `film-unreel.mp4/.jpg` project films + posters (1280 px, no sound, H.264 crf 23).
   - `s-<id>-<ect|ate|ive><n>.jpg` chapter photos for Collect / Collate / Collective (n=0 is the large one, 2000 px; others 1300 px).
   - `b-*`, plain `<id>.jpg`, `x-*` older gallery photos (only Duologue still shows a gallery).
-  - `hb-<id>-<n>.jpg` construction-handbook pages (Keramat, Playscape, Paw's Eden), with the PDFs in `doc/handbook-<id>.pdf`; `duo-v<n>.jpg` / `duo-sp<n>.jpg` Duologue 2021 video posters and speaker portraits.
+  - `hbp-<id>-<n>.jpg` every page of the flippable books (Keramat, Playscape, Paw's Eden handbooks; Rezeki exhibition booklet from Canva "Rezeki_A3"), rendered from `doc/handbook-<id>.pdf` / `doc/booklet-rezeki.pdf`; `duo-v<n>.jpg` / `duo-sp<n>.jpg` Duologue 2021 video posters and speaker portraits.
   - `rla-*` Reel-life Archival drawings and GIFs from reellifearchival.com, grouped XL→XS, shown inverted (`filter:invert(.957)`, white lines on the black ground); `rz-w<n>.jpg/.mp4` the six Rezeki works.
+  - `lm-<id>-<n>.jpg` the bottom outcome gallery of each built project (list `SLD`); Sho'ka's are workshop photos.
+  - `tl-<id>-<n>.jpg` photos for the project timelines (Gap Space, Charcoal; list `PH`).
+  - `rl6-<trade>.jpg` covers of the six trade films (Instagram @reellife_archival); `rl6p-<trade>-<n>.jpg` the posters/exhibits beside each film (Eslite, Aug 2023; no trawler poster found yet).
+  - `shk-kit-<n>.webp` Sho'ka cards and play boards, white paper cut away, with the print PDFs `doc/shoka-*.pdf` (from OneDrive Col 12_Village Vision Workshop/Graphic Info/USR).
   - `mk-lab.mp4/.jpg` the About lab film (25 s loop): Keramat bent ply (from SSD `00 Master/03 Media/keramat/v00`, 54–64 s) → mixing and ramming earth bricks (Re-imagining Charcoal, April 19 Ram Earth Workshop DSCF4937 4–10 s, IMG_2916 6–15 s).
 - `.nojekyll` keeps GitHub from processing the files.
 
 ## Data inside index.html
 - `P` — the projects (11; Creative Archival was replaced by Reel-life Archival on 9 Dec 2026, Rezeki added): `id, cat, n` (name), `y` (years), `place, fmt, with, img` (card), `hero, gal, fit, t` (lede text), `q`.
 - `SEC[id]` — the three chapter texts `[heading, 中文, text]`. `SP[id] = {ect, ate, ive}` — chapter photos `[file, caption]`. Drawn by `chapters(p)`; projects without `SP` show text + `gal`.
+- `CHX[id]` — extra HTML after each chapter (`null` to skip). `SLD[id]` — bottom outcome gallery (not on Sho'ka, Reel-life, Duologue: publishing/game projects). `PTL`/`PTX`/`PH` — a project's own timeline ("Along the way", Gap Space, Reel-life, Charcoal) with photo rows. `SIX` — six trade films with their posters (Reel-life). `SITE` — blinking project-site button in the hero (Charcoal). `KIT` — Sho'ka's seven stages as a timeline with the cards (Sho'ka has no Collect/Collate chapters). `HB` — flippable books (`nolk:1` hides the PDF link).
 - `PPL[id]` — people involved. `FILMS` — project films (`src, poster, a, b` in/out seconds, `id, cap`). `TL={2020:[…],…,2026:[…]}` — timeline entries, drawn by `drawTL(y)`: newest year first; in a year, undated ("Through the year") on top, then December back to January. One entry per project per year (month ranges like `Apr – Jun`). Fields: `ig` = key Instagram post code (from @colllab.my, @gap__space or @doris_____q); `k:'co'` = with partners (dark-grey label), `ft` = featured (outline), `k:'plan'` = not yet held (dashed); Colllab's own = white. Don't bulk-read Instagram through Doris's Chrome: it got her session rate-limited (HTTP 429) on 9 Dec.
 - Opening film: `STAGE.play(done)`; `#what` moved into `#top` with class `wst`; plays once and stays on its last scene (class `fin`); a refresh always starts at the top (`scrollRestoration='manual'`, homepage hashes dropped on load).
 

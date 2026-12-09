@@ -75,7 +75,7 @@ for dirpath, _, files in os.walk(IMG):
                 want = (1100, 1300)          # phone copies ~1200
             elif name.startswith("o-"):
                 want = (2000, 2600)          # outcome photos ~2400
-            elif re.match(r"s-.*-(ect|ate|ive)0\.", name):
+            elif re.match(r"s-.*-(ect|ate|ive|sit|int|mat|dis|man|spa|whl|bam|tra|exh|doc)0\.", name):
                 want = (1800, 2200)          # large chapter photo ~2000
             elif name.startswith("s-"):
                 want = (1150, 1450)          # small chapter photos ~1300
