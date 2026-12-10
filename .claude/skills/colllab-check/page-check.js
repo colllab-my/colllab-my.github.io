@@ -2,7 +2,7 @@
 // Visits every page, scrolls it through, then reports per page:
 // media count, broken images, sideways overflow, text under 14 px, visible placeholders.
 // Run it once at desktop width and once at 375 px (resize_window preset "mobile", reload first).
-const routes=['','#about','#timeline','#keramat','#playscape','#duologue','#bamboo','#flowscape','#paws-eden','#star-of-the-sea','#cambodia','#sinderut','#nyamok','#new-villages','#renrenji','#sinmin','#unreel','#gap-space','#charcoal','#reel-life','#shoka','#rezeki'];
+const routes=['','#about','#timeline','#keramat','#playscape','#duologue','#bamboo','#flowscape','#paws-eden','#star-of-the-sea','#cambodia','#light-up','#new-villages','#renrenji','#sinmin','#unreel','#gap-space','#charcoal','#reel-life','#shoka','#rezeki'];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const urls=new Set(), out={};
 const PH=/\b(tbc|to confirm|lorem|placeholder|add email|xxx|todo)\b/i;
